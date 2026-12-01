@@ -55,6 +55,7 @@
 #include "prefetcher//pref_stridepc.h"
 #include "prefetcher/l2l1pref.h"
 #include "prefetcher/pref_2dc.h"
+#include "prefetcher/pref_astride.h"
 #include "prefetcher/pref_ghb.h"
 #include "prefetcher/pref_markov.h"
 #include "prefetcher/pref_phase.h"

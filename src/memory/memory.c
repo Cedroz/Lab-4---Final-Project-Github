@@ -67,6 +67,7 @@
 #include "ramulator.param.h"
 
 #include "ramulator.h"
+#include "memory/load_pc_track.h"
 
 /**************************************************************************************/
 /* Macros */
@@ -1309,6 +1310,8 @@ static Flag mem_process_mlc_miss_access(Mem_Req* req, Addr* line_addr, MLC_Data*
     } else if ((req->type == MRT_DFETCH) || (req->type == MRT_DSTORE) || (req->type == MRT_IFETCH)) {
       STAT_EVENT(req->proc_id, MLC_DEMAND_MISS);
       STAT_EVENT(req->proc_id, CORE_MLC_DEMAND_MISS);
+      if (req->type == MRT_DFETCH && !req->off_path)
+        load_pc_track_mlc_miss(req->oldest_op_addr);
     } else {  // CMP Watch out RA
       STAT_EVENT(req->proc_id, MLC_WB_MISS);
       STAT_EVENT(req->proc_id, CORE_MLC_WB_MISS);

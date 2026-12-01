@@ -53,6 +53,8 @@ DEF_PARAM(enable_swprf, ENABLE_SWPRF, Flag, Flag, FALSE, )
 
 /* MLC */
 DEF_PARAM(mlc_present, MLC_PRESENT, Flag, Flag, FALSE, )
+/* CSE220 Lab 4: per-load-PC miss/address/pattern tracking (analysis only, see memory/load_pc_track.h) */
+DEF_PARAM(load_pc_track, LOAD_PC_TRACK, Flag, Flag, FALSE, )
 DEF_PARAM(mlc_size, MLC_SIZE, uns, uns, (512 * 1024), )
 DEF_PARAM(mlc_assoc, MLC_ASSOC, uns, uns, 4, )
 DEF_PARAM(mlc_line_size, MLC_LINE_SIZE, uns, uns, 64, )

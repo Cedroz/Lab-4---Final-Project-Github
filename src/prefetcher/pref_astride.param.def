@@ -1,0 +1,13 @@
+/* Astride: adaptive-distance per-PC stride prefetcher (CSE220 Lab 4). See pref_astride.c. */
+DEF_PARAM(pref_astride_table_n      , PREF_ASTRIDE_TABLE_N      , uns , uns , 256  ,  )  // per-PC entries
+DEF_PARAM(pref_astride_conf_thresh  , PREF_ASTRIDE_CONF_THRESH  , uns , uns , 2    ,  )  // confidence (0-3) needed to prefetch
+DEF_PARAM(pref_astride_degree       , PREF_ASTRIDE_DEGREE       , uns , uns , 4    ,  )  // max prefetches per access
+DEF_PARAM(pref_astride_dist_init    , PREF_ASTRIDE_DIST_INIT    , uns , uns , 4    ,  )  // starting lookahead, in strides
+DEF_PARAM(pref_astride_dist_min     , PREF_ASTRIDE_DIST_MIN     , uns , uns , 2    ,  )
+DEF_PARAM(pref_astride_dist_max     , PREF_ASTRIDE_DIST_MAX     , uns , uns , 32   ,  )
+DEF_PARAM(pref_astride_dist_step    , PREF_ASTRIDE_DIST_STEP    , uns , uns , 2    ,  )  // added on each late prefetch
+DEF_PARAM(pref_astride_timely_dec   , PREF_ASTRIDE_TIMELY_DEC   , uns , uns , 64   ,  )  // timely hits before distance-1 (0 = never)
+DEF_PARAM(pref_astride_rpf_n        , PREF_ASTRIDE_RPF_N        , uns , uns , 1024 ,  )  // recent-prefetch filter entries
+DEF_PARAM(pref_astride_mlc_mult     , PREF_ASTRIDE_MLC_MULT     , uns , uns , 0    ,  )  // >0: also prefetch to MLC out to dist*mult
+DEF_PARAM(pref_astride_acc_epoch    , PREF_ASTRIDE_ACC_EPOCH    , uns , uns , 0    ,  )  // >0: per-PC accuracy check every N issues
+DEF_PARAM(pref_astride_acc_min_pct  , PREF_ASTRIDE_ACC_MIN_PCT  , uns , uns , 25   ,  )  // below this used/issued %, PC is throttled

@@ -64,6 +64,7 @@
 #include "statistics.h"
 #include "thread.h"
 #include "xed-iclass-enum.h"
+#include "memory/load_pc_track.h"
 
 /* Macros */
 
@@ -485,6 +486,7 @@ void node_retire() {
     ASSERT(node->proc_id, !op->off_path);
     // all per-op cycle counters (except the conditional ones) must be set by now
     op_assert_cycles_set_at_retire(op);
+    load_pc_track_retire(op);
     STAT_EVENT(op->proc_id, OP_WAIT_0 + MIN2(op_get_sched_cycle(op) - real_rdy_cycle, 31));
     STAT_EVENT(op->proc_id, OP_RETIRED);  // Counts all ops retired, not just those in primary thread
 

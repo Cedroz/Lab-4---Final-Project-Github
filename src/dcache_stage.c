@@ -52,6 +52,7 @@
 
 #include "cmp_model.h"
 #include "map.h"
+#include "memory/load_pc_track.h"
 #include "model.h"
 #include "statistics.h"
 #include "thread.h"
@@ -697,6 +698,7 @@ static inline void dcache_cacheline_miss(Op* op, Addr line_addr) {
         STAT_EVENT(op->proc_id, DCACHE_MISS);
         STAT_EVENT(op->proc_id, DCACHE_MISS_ONPATH);
         STAT_EVENT(op->proc_id, DCACHE_MISS_LD_ONPATH);
+        load_pc_track_dcache_miss(op->inst->addr);
         op->oracle_info.dcmiss = TRUE;
         STAT_EVENT(op->proc_id, DCACHE_MISS_LD);
       } else {

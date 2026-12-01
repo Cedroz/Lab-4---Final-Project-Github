@@ -26,6 +26,7 @@
  * Description  :
  ***************************************************************************************/
 
+#include "memory/load_pc_track.h"
 #include "sim.h"
 
 #include <errno.h>
@@ -218,6 +219,7 @@ static inline void check_heartbeat(uns8 proc_id, Flag final) {
       warmup_dump_done[i] = TRUE;
     }
     reset_h2p_stats();
+    load_pc_track_reset();
     period_last_cycle_count = cycle_count;
   }
 
@@ -808,6 +810,7 @@ void full_sim() {
       check_heartbeat(proc_id, TRUE);
     }
   }
+  load_pc_track_dump();
 
   /* Tear down list backing allocations (free-list chunk pools). */
   if (td)
